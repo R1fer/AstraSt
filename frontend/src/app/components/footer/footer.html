@@ -1,0 +1,33 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-logo">astra<span>.</span></span>
+        <p>IT product &amp; engineering studio.<br />We engineer software built for orbit.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <button type="button" (click)="go('services')">Services</button>
+          <button type="button" (click)="go('work')">Case studies</button>
+          <button type="button" (click)="go('process')">Process</button>
+          <button type="button" (click)="go('pricing')">Pricing</button>
+        </div>
+        <div class="footer-col">
+          <h4>Start</h4>
+          <button type="button" (click)="go('contact')">Project brief</button>
+          <a href="mailto:hello@astra.studio">hello&#64;astra.studio</a>
+          <a href="#top" (click)="$event.preventDefault(); go('top')">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {{ 2026 }} Astra Studio. All rights reserved.</span>
+      <span class="api-badge mono">
+        <span class="api-dot" [class.online]="apiOnline() === true" [class.offline]="apiOnline() === false"></span>
+        {{ apiOnline() === true ? apiFramework() + ' API online' : apiOnline() === false ? 'API offline' : 'Checking API...' }}
+      </span>
+    </div>
+  </div>
+</footer>

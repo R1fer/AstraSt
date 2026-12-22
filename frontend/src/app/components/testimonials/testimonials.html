@@ -1,0 +1,28 @@
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Client signal</span>
+        <h2 class="section-title">Teams that trusted us<br /><span class="text-gradient">with their roadmap.</span></h2>
+      </div>
+      <p class="section-lead">98% of our clients come back for a second product or extend their squad.</p>
+    </div>
+
+    <div class="grid-3">
+      @for (t of testimonials(); track t.author) {
+        <article class="glass-card quote-card">
+          <div class="quote-icon"><app-icon name="quote" [size]="26" /></div>
+          <p class="quote-text">“{{ t.quote }}”</p>
+          <div class="quote-author">
+            <span class="author-avatar">{{ t.initials }}</span>
+            <div>
+              <strong>{{ t.author }}</strong>
+              <small>{{ t.role }}</small>
+            </div>
+          </div>
+          <span class="quote-project mono">Project: {{ t.project }}</span>
+        </article>
+      }
+    </div>
+  </div>
+</section>

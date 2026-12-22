@@ -1,0 +1,19 @@
+[Unit]
+Description=Astra FastAPI + Angular website (Hysteria2 masquerade backend)
+After=network.target
+
+[Service]
+Type=simple
+User=astra
+Group=astra
+WorkingDirectory=/opt/astra
+Environment=ASTRA_EXPOSE_DOCS=0
+Environment=ASTRA_DB_PATH=/opt/astra/data/astra.db
+ExecStart=/opt/astra/.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

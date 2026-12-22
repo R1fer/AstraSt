@@ -1,0 +1,46 @@
+<app-navbar />
+
+<main>
+  <app-hero
+    [stats]="studio.site()?.stats ?? defaultStats"
+    [clients]="studio.site()?.clients ?? defaultClients"
+  />
+
+  @if (studio.error(); as err) {
+    <div class="container">
+      <div class="error-banner" role="alert">
+        <span>{{ err }}</span>
+        <button type="button" class="btn btn-ghost btn-sm" (click)="studio.load()">Retry connection</button>
+      </div>
+    </div>
+  }
+
+  @if (studio.site(); as site) {
+    <app-services [services]="site.services" />
+    <app-work [initialProjects]="site.projects" />
+    <app-process [steps]="site.process" />
+    <app-stack [stack]="site.stack" />
+    <app-testimonials [testimonials]="site.testimonials" />
+    <app-engagement [models]="site.engagementModels" [faqs]="site.faqs" />
+    <app-contact
+      [serviceOptions]="serviceTitles() ?? defaultServiceTitles"
+      [email]="site.brand.email"
+      [phone]="site.brand.phone"
+      [location]="site.brand.location"
+    />
+  } @else {
+    @if (studio.loading()) {
+      <div class="container skeleton-wrap" aria-label="Loading studio content">
+        <div class="skeleton-line"></div>
+        <div class="skeleton-grid">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    }
+    <app-contact [serviceOptions]="defaultServiceTitles" />
+  }
+</main>
+
+<app-footer />

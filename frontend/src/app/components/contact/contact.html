@@ -1,0 +1,142 @@
+<section class="section contact-section" id="contact">
+  <div class="contact-glow" aria-hidden="true"></div>
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <span class="section-eyebrow">Let's build together</span>
+      <h2 class="section-title">Tell us what you're<br /><span class="text-gradient">launching next.</span></h2>
+      <p class="section-lead">
+        Share a few details about your project. You'll hear directly from a senior engineer or solution architect — not a sales script.
+      </p>
+
+      <ul class="contact-perks">
+        <li><app-icon name="zap" [size]="18" /> Response within 24 hours</li>
+        <li><app-icon name="shield" [size]="18" /> NDA available on request</li>
+        <li><app-icon name="compass" [size]="18" /> Free 30-minute technical consultation</li>
+      </ul>
+
+      <div class="contact-details">
+        <a [href]="'mailto:' + email()" class="contact-detail">
+          <span class="detail-icon"><app-icon name="mail" [size]="18" /></span>
+          <span>{{ email() }}</span>
+        </a>
+        <a [href]="'tel:' + phone()" class="contact-detail">
+          <span class="detail-icon"><app-icon name="phone" [size]="18" /></span>
+          <span>{{ phone() }}</span>
+        </a>
+        <div class="contact-detail">
+          <span class="detail-icon"><app-icon name="map-pin" [size]="18" /></span>
+          <span>{{ location() }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-card glass-card">
+      @if (result(); as res) {
+        <div class="success-state">
+          <div class="success-icon"><app-icon name="check" [size]="34" /></div>
+          <span class="badge-mono mono">REF: {{ res.reference }}</span>
+          <h3>Brief received 🚀</h3>
+          <p>{{ res.message }}</p>
+          <p class="success-eta">{{ res.eta }}</p>
+          <button type="button" class="btn btn-ghost" (click)="resetResult()">
+            Send another inquiry
+          </button>
+        </div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="form-row-2">
+            <label class="field">
+              <span>Your name *</span>
+              <input
+                type="text"
+                formControlName="name"
+                placeholder="Alex Rivera"
+                [class.invalid]="isInvalid('name')"
+              />
+              @if (isInvalid('name')) {
+                <small class="field-error">Please enter at least 2 characters.</small>
+              }
+            </label>
+            <label class="field">
+              <span>Work email *</span>
+              <input
+                type="email"
+                formControlName="email"
+                placeholder="alex@company.com"
+                [class.invalid]="isInvalid('email')"
+              />
+              @if (isInvalid('email')) {
+                <small class="field-error">Please enter a valid email address.</small>
+              }
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Company (optional)</span>
+            <input type="text" formControlName="company" placeholder="Acme Corp" />
+          </label>
+
+          <div class="field">
+            <span>What do you need?</span>
+            <div class="chip-select-row">
+              @for (opt of serviceOptions(); track opt) {
+                <button
+                  type="button"
+                  class="chip-select"
+                  [class.selected]="selectedServices().includes(opt)"
+                  (click)="toggleService(opt)"
+                >
+                  @if (selectedServices().includes(opt)) {
+                    <app-icon name="check" [size]="13" />
+                  }
+                  {{ opt }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Estimated budget</span>
+            <div class="budget-row">
+              @for (b of budgets; track b) {
+                <button
+                  type="button"
+                  class="budget-pill"
+                  [class.selected]="selectedBudget() === b"
+                  (click)="selectedBudget.set(b)"
+                >
+                  {{ b }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Project brief *</span>
+            <textarea
+              rows="4"
+              formControlName="message"
+              placeholder="What are you building, what problem does it solve, and when do you want to launch?"
+              [class.invalid]="isInvalid('message')"
+            ></textarea>
+            @if (isInvalid('message')) {
+              <small class="field-error">Tell us a bit more (at least 15 characters).</small>
+            }
+          </label>
+
+          @if (errorMessage()) {
+            <div class="form-error-box">{{ errorMessage() }}</div>
+          }
+
+          <button type="submit" class="btn btn-primary btn-lg submit-btn" [disabled]="submitting()">
+            @if (submitting()) {
+              <span class="spinner"></span> Sending brief...
+            } @else {
+              Send project brief <app-icon name="send" [size]="17" />
+            }
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+</section>

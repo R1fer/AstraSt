@@ -1,0 +1,100 @@
+<section class="section section-alt" id="work">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Selected work</span>
+        <h2 class="section-title">Products that ship.<br /><span class="text-gradient">Results you can measure.</span></h2>
+      </div>
+      <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+        @for (cat of categories; track cat) {
+          <button
+            type="button"
+            role="tab"
+            class="filter-tab"
+            [class.active]="activeCategory() === cat"
+            [attr.aria-selected]="activeCategory() === cat"
+            (click)="selectCategory(cat)"
+          >
+            {{ cat }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="work-grid" [class.filtering]="filtering()">
+      @for (project of projects(); track project.id) {
+        <article class="project-card" (click)="open(project)" tabindex="0" (keydown.enter)="open(project)">
+          <div class="project-art" [attr.data-gradient]="project.gradient">
+            <div class="art-grid"></div>
+            <span class="art-symbol">{{ project.symbol }}</span>
+            <span class="art-year mono">{{ project.year }}</span>
+            <span class="art-category">{{ project.category }}</span>
+          </div>
+          <div class="project-body">
+            <div class="project-head-row">
+              <h3>{{ project.title }}</h3>
+              <span class="circle-arrow"><app-icon name="arrow-up-right" [size]="18" /></span>
+            </div>
+            <p class="project-tagline">{{ project.tagline }}</p>
+            <div class="project-metrics">
+              @for (m of project.metrics; track m.label) {
+                <div>
+                  <strong>{{ m.value }}</strong>
+                  <span>{{ m.label }}</span>
+                </div>
+              }
+            </div>
+            <div class="chip-row">
+              @for (tech of project.stack.slice(0, 3); track tech) {
+                <span class="chip mono">{{ tech }}</span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    @if (!filtering() && projects().length === 0) {
+      <p class="empty-note">No projects in this category yet — tell us what you're building.</p>
+    }
+  </div>
+</section>
+
+@if (selected(); as p) {
+  <div class="modal-backdrop" (click)="close()">
+    <div class="modal-panel" role="dialog" aria-modal="true" [attr.aria-label]="p.title" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close" aria-label="Close case study" (click)="close()">
+        <app-icon name="x" [size]="20" />
+      </button>
+      <div class="modal-banner" [attr.data-gradient]="p.gradient">
+        <span class="modal-symbol">{{ p.symbol }}</span>
+        <span class="section-eyebrow">{{ p.category }} · {{ p.year }}</span>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.tagline }}</p>
+      </div>
+      <div class="modal-content">
+        <div class="modal-metrics">
+          @for (m of p.metrics; track m.label) {
+            <div class="modal-metric">
+              <strong>{{ m.value }}</strong>
+              <span>{{ m.label }}</span>
+            </div>
+          }
+        </div>
+        <div class="modal-section">
+          <h4>The challenge</h4>
+          <p>{{ p.challenge }}</p>
+        </div>
+        <div class="modal-section">
+          <h4>Our solution</h4>
+          <p>{{ p.solution }}</p>
+        </div>
+        <div class="chip-row">
+          @for (tech of p.stack; track tech) {
+            <span class="chip mono">{{ tech }}</span>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

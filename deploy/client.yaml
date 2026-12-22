@@ -1,0 +1,19 @@
+# Official Hysteria2 client config (Windows / Linux / macOS)
+# Save as config.yaml next to hysteria-windows-amd64.exe (or run: hysteria client -c config.yaml)
+server: "__DOMAIN__:443"
+auth: "__PASSWORD__"
+
+# Optional: omit bandwidth to use BBR; set real link capacity to use Brutal
+# bandwidth:
+#   up: 20 mbps
+#   down: 100 mbps
+
+tls:
+  sni: __DOMAIN__
+  insecure: false
+
+# Local proxy ports: point browser / system proxy (or ZeroOmega) here
+socks5:
+  listen: 127.0.0.1:10808
+http:
+  listen: 127.0.0.1:10809

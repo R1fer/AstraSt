@@ -1,0 +1,116 @@
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <canvas #stars class="stars-canvas"></canvas>
+    <div class="glow glow-violet"></div>
+    <div class="glow glow-cyan"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow-pill">
+        <span class="pulse-dot"></span>
+        <span>IT Product &amp; Engineering Studio</span>
+      </div>
+      <h1 class="hero-title">
+        We engineer software<br />
+        <span class="text-gradient">built for orbit.</span>
+      </h1>
+      <p class="hero-sub">
+        Astra is a senior team of engineers, designers and AI specialists. We design, build and scale
+        web platforms, FastAPI backends and intelligent products for ambitious companies.
+      </p>
+      <div class="hero-cta-row">
+        <button type="button" class="btn btn-primary btn-lg" (click)="scrollTo('contact')">
+          Start a project
+          <app-icon name="arrow-right" [size]="18" />
+        </button>
+        <button type="button" class="btn btn-ghost btn-lg" (click)="scrollTo('work')">
+          Explore our work
+        </button>
+      </div>
+      <div class="hero-trust">
+        <div class="avatars" aria-hidden="true">
+          <span class="av av-1">AK</span>
+          <span class="av av-2">JM</span>
+          <span class="av av-3">SR</span>
+          <span class="av av-4">+42</span>
+        </div>
+        <div class="trust-text">
+          <div class="stars-row">
+            @for (s of [1, 2, 3, 4, 5]; track s) {
+              <app-icon name="star" [size]="13" />
+            }
+            <strong>4.9/5</strong>
+          </div>
+          <span>Trusted by CTOs &amp; founders across 14 countries</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-label="Astra engineering orbit graphic">
+      <div class="orbit-stage">
+        <div class="orbit-ring ring-1"></div>
+        <div class="orbit-ring ring-2"></div>
+        <div class="orbit-ring ring-3"></div>
+        <div class="orbit-core">
+          <span class="core-a">A</span>
+          <span class="core-label">ASTRA CORE</span>
+        </div>
+
+        <div class="float-card card-top">
+          <span class="mini-icon violet"><app-icon name="code" [size]="18" /></span>
+          <div>
+            <strong>Angular + FastAPI</strong>
+            <small>Full-stack velocity</small>
+          </div>
+        </div>
+
+        <div class="float-card card-right">
+          <span class="mini-icon cyan"><app-icon name="zap" [size]="18" /></span>
+          <div>
+            <strong>99.99% uptime</strong>
+            <small>Production-grade SLAs</small>
+          </div>
+        </div>
+
+        <div class="float-card card-bottom">
+          <span class="mini-icon pink"><app-icon name="sparkles" [size]="18" /></span>
+          <div>
+            <strong>AI-native builds</strong>
+            <small>LLMs, RAG &amp; ML pipelines</small>
+          </div>
+        </div>
+
+        <div class="code-chip mono">
+          <span class="status-dot"></span>
+          POST /api/deploy <span class="ok">200 OK</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stats-grid">
+      @for (stat of stats(); track stat.id; let i = $index) {
+        <div class="stat-item">
+          <span class="stat-value">{{ displayStats()[i] }}</span>
+          <span class="stat-label">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      @for (round of [0, 1]; track round) {
+        @for (client of clients(); track $index) {
+          <span class="client-item">
+            <span class="client-star">✦</span>
+            {{ client }}
+          </span>
+        }
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+<section class="section section-alt stack-section" id="stack">
+  <div class="stack-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="stack-inner">
+      <div class="section-head center-head">
+        <div>
+          <span class="section-eyebrow">Technology radar</span>
+          <h2 class="section-title">Modern tools.<br /><span class="text-gradient">Battle-tested choices.</span></h2>
+          <p class="section-lead mx-auto">
+            We pick boring-reliable foundations and pair them with modern frameworks like Angular and FastAPI.
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-tabs center-tabs" role="tablist" aria-label="Technology categories">
+        @for (cat of stack(); track cat.id) {
+          <button
+            type="button"
+            role="tab"
+            class="filter-tab"
+            [class.active]="activeId() === cat.id"
+            [attr.aria-selected]="activeId() === cat.id"
+            (click)="select(cat.id)"
+          >
+            {{ cat.label }}
+          </button>
+        }
+      </div>
+
+      <div class="stack-board glass-card">
+        <p class="stack-headline mono">// {{ activeHeadline(stack()) }}</p>
+        <div class="stack-chips">
+          @for (item of activeItems(stack()); track item) {
+            <div class="stack-pill">
+              <span class="stack-dot"></span>
+              {{ item }}
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

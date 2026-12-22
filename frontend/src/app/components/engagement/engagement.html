@@ -1,0 +1,66 @@
+<section class="section section-alt" id="pricing">
+  <div class="container">
+    <div class="section-head center-head">
+      <div>
+        <span class="section-eyebrow">Engagement models</span>
+        <h2 class="section-title">Flexible ways<br /><span class="text-gradient">to build with Astra.</span></h2>
+      </div>
+    </div>
+
+    <div class="pricing-grid">
+      @for (model of models(); track model.id) {
+        <article class="pricing-card glass-card" [class.featured]="model.featured">
+          @if (model.badge) {
+            <span class="popular-badge">{{ model.badge }}</span>
+          }
+          <h3>{{ model.name }}</h3>
+          <div class="price-row">
+            <span class="price">{{ model.price }}</span>
+            <span class="price-unit">{{ model.unit }}</span>
+          </div>
+          <p class="price-desc">{{ model.description }}</p>
+          <ul class="check-list">
+            @for (f of model.features; track f) {
+              <li>
+                <span class="check-circle"><app-icon name="check" [size]="13" /></span>
+                {{ f }}
+              </li>
+            }
+          </ul>
+          <button
+            type="button"
+            class="btn btn-lg pricing-btn"
+            [class.btn-primary]="model.featured"
+            [class.btn-ghost]="!model.featured"
+            (click)="choose(model)"
+          >
+            {{ model.cta }}
+            <app-icon name="arrow-right" [size]="17" />
+          </button>
+        </article>
+      }
+    </div>
+
+    <div class="faq-wrap">
+      <h3 class="faq-title">Frequently asked questions</h3>
+      <div class="faq-list">
+        @for (faq of faqs(); track faq.q; let i = $index) {
+          <div class="faq-item" [class.open]="openFaq() === i">
+            <button
+              type="button"
+              class="faq-question"
+              [attr.aria-expanded]="openFaq() === i"
+              (click)="toggleFaq(i)"
+            >
+              <span>{{ faq.q }}</span>
+              <span class="faq-chevron"><app-icon name="chevron-down" [size]="20" /></span>
+            </button>
+            @if (openFaq() === i) {
+              <p class="faq-answer">{{ faq.a }}</p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

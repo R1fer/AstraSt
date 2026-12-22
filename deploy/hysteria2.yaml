@@ -1,0 +1,32 @@
+# Hysteria2 server config — VPN + Astra site masquerade
+# Placeholders __DOMAIN__, __EMAIL__, __PASSWORD__ are replaced by deploy/setup.sh
+
+listen: :443
+
+# Built-in Let's Encrypt ACME (TLS-ALPN-01 over TCP 443, no extra HTTP-01 port needed)
+acme:
+  domains:
+    - __DOMAIN__
+  email: __EMAIL__
+  type: tls
+
+# VPN access credentials
+auth:
+  type: password
+  password: "__PASSWORD__"
+
+# Use BBR by default (client bandwidth hints are honored if set in client config)
+congestion:
+  type: bbr
+
+# IMPORTANT: do NOT enable `obfs` here — obfuscation breaks HTTP/3 masquerade.
+masquerade:
+  type: proxy
+  proxy:
+    url: http://127.0.0.1:8000
+    rewriteHost: true
+    xForwarded: true
+  # Also answer normal browsers / curl / scanners on TCP 80 and TCP 443
+  listenHTTP: :80
+  listenHTTPS: :443
+  forceHTTPS: true

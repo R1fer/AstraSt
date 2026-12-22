@@ -1,0 +1,55 @@
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">How we work</span>
+        <h2 class="section-title">From first call to launch<br /><span class="text-gradient">in four clear stages.</span></h2>
+      </div>
+      <p class="section-lead">
+        No black boxes, no disappearing acts. You see progress every week and own everything we produce.
+      </p>
+    </div>
+
+    <div class="process-layout">
+      <div class="process-tabs" role="tablist" aria-label="Delivery process steps">
+        @for (step of steps(); track step.step; let i = $index) {
+          <button
+            type="button"
+            role="tab"
+            class="process-tab"
+            [class.active]="activeIndex() === i"
+            [attr.aria-selected]="activeIndex() === i"
+            (click)="select(i)"
+          >
+            <span class="process-num mono">{{ step.step }}</span>
+            <span class="process-tab-text">
+              <strong>{{ step.title }}</strong>
+              <small>{{ step.duration }}</small>
+            </span>
+            <app-icon name="arrow-right" [size]="18" />
+          </button>
+        }
+      </div>
+
+      @if (steps()[activeIndex()]; as current) {
+        <div class="process-detail glass-card">
+          <div class="process-detail-top">
+            <span class="process-icon"><app-icon [name]="current.icon" [size]="30" /></span>
+            <span class="badge-mono mono">{{ current.duration }}</span>
+          </div>
+          <h3>{{ current.title }} <span>— {{ current.subtitle }}</span></h3>
+          <p class="process-desc">{{ current.description }}</p>
+          <h4>What you get</h4>
+          <ul class="check-list">
+            @for (item of current.deliverables; track item) {
+              <li>
+                <span class="check-circle"><app-icon name="check" [size]="13" /></span>
+                {{ item }}
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>
